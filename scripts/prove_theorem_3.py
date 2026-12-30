@@ -9,8 +9,10 @@ Here D = c*I_3, a_* = 0, R_* = C = c (arbitrary!), and b_* = 4*q*(1-q)*Delta^2 >
 
   (a) Exact Fujiwara-Imai identity F(xi, H) = 4 min_K Var_{|Omega>}(H otimes I - I otimes K)
       verified for full-rank AND rank-deficient states.
-  (b) Universal lower bound F(xi_n, H_R) >= c_1 * b_* * n / sqrt(eps) (for q=1/2 AND all q in (0,1))
+  (b) Lower bound F(xi_n, H_R) >= c_1 * b_* * n / sqrt(eps) for q=1/2 (all n>=1, eps<=1e-4)
+      AND for general q in (0,1) satisfying 4q(1-q)n >= 4/pi^2 (e.g. >= 1) and eps<=1e-4,
       via Uhlmann + energy conservation + characteristic function E[cos(t X)].
+      Also explicitly verifies the q -> 0 covariant approximation (q=1e-12, n=1, eps=1e-4).
   (c) Exact upper bound for q=1/2: discrete-Gaussian variance-matching ladder |gamma_V> with
       V = kappa * n / sqrt(eps), F(|gamma_V>, H_R) <= 4*Delta^2*V = O(Delta^2*n/sqrt(eps)),
       diamond error <= 2*max_k delta_k + 4*max_k(1 - <gamma_V|gamma_{V-k}>) <= eps,
@@ -173,8 +175,9 @@ def _verify_lower_bound_constants() -> dict[str, str]:
     c1_simple = mp.mpf("0.47") * c_exp / mp.sqrt(2)
     assert c1_simple <= c1_exact
 
-    # Also general q in (0, 1): |phi_{mu_0}(t)|^2 = 1 - 4*q*(1-q)*sin^2(t*Delta)
-    # Check exact identity for 20 random (q, t, Delta)
+    # Also general q in (0, 1): |phi_{mu_q}(t)|^2 = 1 - 4*q*(1-q)*sin^2(t*Delta)
+    # Valid for ALL (q, n, eps) with q in (0,1), eps <= 1e-4, and v_q * n >= 4/pi^2 (~0.4053, e.g. >= 1)
+    # using t = min(1/sqrt(V_0), pi/2) (never invoking |cos t|!).
     for qv, tv, Dv in [(0.2, 0.13, 1.7), (0.37, 0.05, 0.8), (0.8, 0.21, 2.3), (0.5, 0.4, 1.0)]:
         q_m, t_m, D_m = mp.mpf(str(qv)), mp.mpf(str(tv)), mp.mpf(str(Dv))
         phi_mu = q_m * mp.exp(1j * t_m * D_m * (2 - 2 * q_m)) + (1 - q_m) * mp.exp(-1j * t_m * D_m * 2 * q_m)
@@ -182,14 +185,47 @@ def _verify_lower_bound_constants() -> dict[str, str]:
         mod2_form = 1 - 4 * q_m * (1 - q_m) * mp.sin(t_m * D_m) ** 2
         assert abs(mod2_exact - mod2_form) < mp.mpf("1e-75")
 
+    # Verify elementary inequalities used in q=1/2 (cos t <= exp(-t^2/2) on [0,1])
+    # and general q (sin t >= 2t/pi on [0, pi/2]).
+    for i in range(101):
+        t_u = mp.mpf(i) / 100
+        assert mp.cos(t_u) <= mp.exp(-t_u * t_u / 2) + mp.mpf("1e-75")
+        t_p = (mp.pi / 2) * mp.mpf(i) / 100
+        assert mp.sin(t_p) >= (2 * t_p / mp.pi) - mp.mpf("1e-75")
+
+    # Verify 3-case general-q constant threshold: v_q * n >= 4/pi^2 => Case 1 (V_0 < 4/pi^2, t=pi/2)
+    # and Case 2 (4/pi^2 <= V_0 < v_q*n, t=1/sqrt(V_0)) both yield 1 - exp(-2/pi^2) > rhs_max.
+    vq_n_min = mp.mpf(4) / (mp.pi**2)
+    c_exp_q = 1 - mp.exp(-mp.mpf(2) / (mp.pi**2))
+    assert rhs_max < c_exp_q
+    c_q_exact = c_exp_q * re_floor / mp.sqrt(2)
+    c_q_simple = mp.mpf("0.47") * c_exp_q / mp.sqrt(2)
+    assert c_q_simple <= c_q_exact
+    # Check Case 1 at v_q * n = 4/pi^2, t = pi/2: (2/pi^2)*v_q*n*(pi/2)^2 = 1/2 * (4/pi^2) = 2/pi^2
+    assert abs(mp.mpf("0.5") * vq_n_min - mp.mpf(2) / (mp.pi**2)) < mp.mpf("1e-75")
+
+    # Verify reviewer counterexample outside proved range: q = 1e-12, n = 1, eps = 1e-4
+    # Covariant channel K_0 = |0><0| + |2><1|, K_1 = |1><2| (and symmetric q=1-1e-12) satisfies
+    # ||Phi_q - Phi_cov||_diamond <= 2*||V_q - V_cov||_op = 2*sqrt(2*(1 - sqrt(1 - q))) ~ 2e-6 << 1e-4!
+    q_tiny = mp.mpf("1e-12")
+    vq_tiny = 4 * q_tiny * (1 - q_tiny)
+    assert vq_tiny < vq_n_min  # explicitly outside 4q(1-q)n >= 4/pi^2!
+    d_diamond_ub_tiny = 2 * mp.sqrt(2 * (1 - mp.sqrt(1 - q_tiny)))
+    assert d_diamond_ub_tiny < mp.mpf("2.01e-6") and d_diamond_ub_tiny < eps_max
+
     return {
         "eps_max": "1e-4",
         "re_phi_floor_at_t_inv_sqrtV": mp.nstr(re_floor, 18),
         "small_V_contradiction_margin": mp.nstr(lhs_smallV - 4 * err_tv, 18),
         "c1_qhalf_exact": mp.nstr(c1_exact, 20),
         "c1_qhalf_conservative": mp.nstr(c1_simple, 20),
-        "c1_general_q_note": "For any q in (0,1), |phi_mu(t)|^2 = 1 - 4q(1-q)sin^2(t*Delta) yields F >= c_q * 4q(1-q)Delta^2 * n / sqrt(eps) with c_q = re_floor * (1 - exp(-2/pi^2)) / sqrt(2) (verified below).",
-        "c_general_q_factor": mp.nstr(mp.mpf("0.47") * (1 - mp.exp(-2 / (mp.pi**2))) / mp.sqrt(2), 20),
+        "general_q_condition": "q in (0,1), n >= 1, eps in (0, 1e-4], and 4*q*(1-q)*n >= 4/pi^2 (e.g., 4*q*(1-q)*n >= 1)",
+        "general_q_vqn_threshold": mp.nstr(vq_n_min, 18),
+        "q_tiny_counterexample_q": "1e-12",
+        "q_tiny_4q1mq_n1": mp.nstr(vq_tiny, 12),
+        "q_tiny_covariant_diamond_ub": mp.nstr(d_diamond_ub_tiny, 12),
+        "c1_general_q_note": "For q in (0,1), n >= 1, eps <= 1e-4, and 4q(1-q)n >= 4/pi^2 (e.g. >= 1), t = min(1/sqrt(V_0), pi/2) gives F >= c_q * 4q(1-q)Delta^2 * n / sqrt(eps) without using |cos t|.",
+        "c_general_q_factor": mp.nstr(c_q_simple, 20),
     }
 
 

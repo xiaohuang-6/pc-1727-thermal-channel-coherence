@@ -40,7 +40,7 @@ one has $\mathcal{F} = \Theta(n^2/\varepsilon_n)$ if $a_* > 0$, $\mathcal{F} = 0
 2. Explicit accounting of the free-energy contribution of the coherence source in the work balance.
 3. Characterization of the channels for which the one-input rate $C$ is attainable ($R_* = C$).
 
-**What this work proves (zero overlap with PCR-343):** Theorems 1–5 completely resolve (3) and (2), and split the open $a_* = 0$ interval in (1) into provably distinct exact exponents $\alpha = 1/2$ ($\Theta(\Delta^2 n / \sqrt{\varepsilon})$) and $\alpha = 0$ ($\Theta(n)$, even at $\varepsilon = 0$ for the replacer endpoint), proving that no single function of $(n, \varepsilon)$ governs the $a_* = 0$ non-covariant regime. Extending exact exponents to arbitrary remaining $a_* = 0$ non-covariant channels (including general non-injective $\Psi$, nontrivial $G$, and possible $k \ge 3$ sub-regimes) remains **open**.
+**What this work builds on vs. what is new (explicit attribution to PCR-343):** We directly adopt PCR-343's two-input formula $R_*$, its coherent position decoder $U_{\mathrm{dec}}$, and the facts already proved in PCR-343 that $R_* = C$ holds iff the two-state maximum equals the one-state maximum (PCR-343 Sec. 1; restated as Theorem 1(a) below) and that $a_* = 0 \implies R_* = C$ with $a_* = 0 \iff D \in \operatorname{im}(\Psi^*) + \mathbb{R} I_A$ (PCR-343 Sec. 6). Building on those foundations, our new contributions are: (i) the dual KKT/superdifferential criterion, the full-rank converse ($R_* = C \implies a_* = 0$ when some $\rho_* \in \mathcal{S}_C$ has $\rho_* > 0$) with its entropy boundary-slope criterion, witnesses for all three realizable $(a_*, R_* - C)$ cells (including a non-unitary qutrit cell with $a_* > 0, R_* = C$ and $\dim\ker\Psi = 1$ witness $V_{k1}$), and 80-dps sharpening of PCR-343 Qubit 2 (Theorem 1(b)–(d)); (ii) exact global-asymmetry/free-energy accounting of the coherence source (Theorem 2); and (iii) splitting the open $a_* = 0$ interval into provably distinct exact exponents $\alpha = 1/2$ ($\Theta(\Delta^2 n / \sqrt{\varepsilon})$) and $\alpha = 0$ ($\Theta(n)$, even at $\varepsilon = 0$ for the replacer endpoint), proving that no single function of $(n, \varepsilon)$ governs the $a_* = 0$ non-covariant regime (Theorems 3–5). Extending exact exponents to arbitrary remaining $a_* = 0$ non-covariant channels (including general non-injective $\Psi$, nontrivial $G$, and possible $k \ge 3$ sub-regimes) remains **open**.
 
 ---
 
@@ -48,7 +48,7 @@ one has $\mathcal{F} = \Theta(n^2/\varepsilon_n)$ if $a_* > 0$, $\mathcal{F} = 0
 
 **Theorem 1.** Let $\Phi: A \to B$ be any finite-dimensional channel with $H, H'$, $\beta > 0$, minimal Stinespring isometry $V: A \to B \otimes E$, and complement $\Psi: A \to E$. Then:
 
-**(a) Primal fiber equivalence.** $R_* = C$ if and only if for all density operators $\rho, \sigma$ on $A$ with $\Psi(\rho) = \Psi(\sigma)$, $d(\rho) + \beta^{-1} g(\sigma) \le C$ (i.e., the maximum over $\rho - \sigma \in \ker\Psi$ is attained on the diagonal $\rho = \sigma$).
+**(a) Primal fiber equivalence (already noted in PCR-343 Sec. 1).** $R_* = C$ if and only if for all density operators $\rho, \sigma$ on $A$ with $\Psi(\rho) = \Psi(\sigma)$, $d(\rho) + \beta^{-1} g(\sigma) \le C$ (i.e., the two-state maximum equals the one-state maximum $C$).
 
 **(b) Dual KKT / superdifferential characterization.** $R_* = C$ if and only if there exist $\rho_* \in \mathcal{S}_C$, a Hermitian operator $G$ on $E$, and $\lambda \in \mathbb{R}$ such that
 $$
@@ -66,13 +66,13 @@ C = d(\rho_*) + \beta^{-1} g(\rho_*) = \bigl[d(\rho_*) + \operatorname{Tr}(G\Psi
 $$
 Hence both inequalities are equalities: $\rho_*$ maximizes $\operatorname{Tr}[\rho(D + \Psi^*(G))]$ over states (so $D + \Psi^*(G) \le \lambda I_A$ with $\lambda = A_G$ and $\operatorname{supp}(\rho_*) \subseteq \ker(\lambda I_A - D - \Psi^*(G))$), and $\rho_*$ maximizes $\beta^{-1} g(\sigma) - \operatorname{Tr}(G\Psi\sigma)$. ($\Leftarrow$) Conversely, given such $(\rho_*, G, \lambda)$, we have $A_G = \lambda = d(\rho_*) + \operatorname{Tr}(G\Psi\rho_*)$ and $B_G = \beta^{-1} g(\rho_*) - \operatorname{Tr}(G\Psi\rho_*)$, so $C \le R_* \le A_G + B_G = d(\rho_*) + \beta^{-1} g(\rho_*) = C$. $\square$
 
-**(c) Full-rank collapse theorem.** Suppose some $\rho_* \in \mathcal{S}_C$ has full rank ($\rho_* > 0$). Then
+**(c) Full-rank collapse theorem.** Suppose some $\rho_* \in \mathcal{S}_C$ has full rank ($\rho_* > 0$). Combining the new converse ($R_* = C \implies a_* = 0$ at full rank) with the implication $a_* = 0 \implies R_* = C$ and Kraus-span characterization $a_* = 0 \iff D \in \operatorname{im}(\Psi^*) + \mathbb{R} I_A$ already proved in PCR-343 Sec. 6 yields
 $$
 R_* = C \iff a_* = 0 \iff D \in \operatorname{im}(\Psi^*) + \mathbb{R} I_A \iff \exists G = G^\dagger,\ c \in \mathbb{R}:\ V^\dagger(H' \otimes I_E + I_B \otimes G)V = H + c I_A.
 $$
 Moreover, a sufficient checkable condition forcing every $\rho_* \in \mathcal{S}_C$ to have full rank is: letting $P_\perp = I_A - \operatorname{supp}(\rho_*)$ and $Q_\perp = I_B - \operatorname{supp}(\Phi\rho_*)$, there exists a full-rank state $\rho_0 > 0$ such that $\operatorname{Tr}(P_\perp \rho_0) > \operatorname{Tr}(Q_\perp \Phi\rho_0)$ — in particular, this holds automatically whenever $\operatorname{supp}(\Phi\rho_*) = B$ (e.g., for every strictly positive channel).
 
-*Proof.* If $\rho_* > 0$ and $R_* = C$, part (b) gives $D + \Psi^*(G) \le \lambda I_A$ with $\mathbb{C}^{d_A} = \operatorname{supp}(\rho_*) \subseteq \ker(\lambda I_A - D - \Psi^*(G))$, so $D + \Psi^*(G) = \lambda I_A$, i.e., $a_* = 0$. Conversely, if $a_* = 0$, $d(\rho) = d(\sigma)$ whenever $\Psi\rho = \Psi\sigma$, so $R_* = \max_\sigma [d(\sigma) + \beta^{-1} g(\sigma)] = C$.
+*Proof.* If $\rho_* > 0$ and $R_* = C$, part (b) gives $D + \Psi^*(G) \le \lambda I_A$ with $\mathbb{C}^{d_A} = \operatorname{supp}(\rho_*) \subseteq \ker(\lambda I_A - D - \Psi^*(G))$, so $D + \Psi^*(G) = \lambda I_A$, i.e., $a_* = 0$. The converse ($a_* = 0 \implies R_* = C$) follows immediately as in PCR-343 Sec. 6 since $d(\rho) = d(\sigma)$ whenever $\Psi\rho = \Psi\sigma$.
 
 For the full-rank criterion, suppose $P_\perp \ne 0$ and set $\rho_t = (1-t)\rho_* + t\rho_0$ for $t \in (0, 1)$. Pinching $\rho_t$ onto $P \oplus P_\perp$ (with $P = \operatorname{supp}(\rho_*)$) cannot decrease entropy, so
 $$
@@ -163,17 +163,19 @@ $$
 (For $q = 1/2$, $H = 0$ and $b_* = \Delta^2$.)
 
 **Theorem 3.**
-**(a) Universal lower bound (all $q \in (0, 1)$, all $n \ge 1$, all $\varepsilon \in (0, 10^{-4}]$).** For *every* finite-dimensional thermal-operation simulator (arbitrary Gibbs bath $L$, arbitrary mixed resource $\xi_n$ on $R$ with arbitrary $H_R$, arbitrary energy-conserving unitary $U$, and *regardless* of the net work debit $W_n$) achieving full diamond-norm error $\|\widetilde\Phi_n - \Phi_{2,q,\Delta,c}^{\otimes n}\|_\diamond \le \varepsilon$,
-$$
-\mathcal{F}(\xi_n, H_R) \ge c_q \, 4q(1-q)\Delta^2 \, \frac{n}{\sqrt{\varepsilon}},
-$$
-with explicit universal constant $c_{1/2} = 0.47(1 - e^{-1/2})/\sqrt{2} = 0.1307657\ldots$ for $q = 1/2$ and $c_q = 0.47(1 - e^{-2/\pi^2})/\sqrt{2} = 0.0609611\ldots$ for general $q \in (0, 1)$.
+**(a) Lower bound (for $q = 1/2$: all $n \ge 1, \varepsilon \in (0, 10^{-4}]$; for general $q \in (0, 1)$: all $(q, n, \varepsilon)$ with $\varepsilon \in (0, 10^{-4}]$ and $4q(1-q)n \ge 4/\pi^2$, e.g. $4q(1-q)n \ge 1$).** For *every* finite-dimensional thermal-operation simulator (arbitrary Gibbs bath $L$, arbitrary mixed resource $\xi_n$ on $R$ with arbitrary $H_R$, arbitrary energy-conserving unitary $U$, and *regardless* of the net work debit $W_n$) achieving full diamond-norm error $\|\widetilde\Phi_n - \Phi_{2,q,\Delta,c}^{\otimes n}\|_\diamond \le \varepsilon$:
+- At $q = 1/2$, for **all** $n \ge 1$ and $\varepsilon \in (0, 10^{-4}]$:
+  $$\mathcal{F}(\xi_n, H_R) \ge c_{1/2}\,\Delta^2\,\frac{n}{\sqrt{\varepsilon}}, \qquad c_{1/2} = \frac{0.47(1 - e^{-1/2})}{\sqrt{2}} = 0.1307657\ldots$$
+- For **general** $q \in (0, 1)$, for all $n \ge 1$ and $\varepsilon \in (0, 10^{-4}]$ satisfying $4q(1-q)n \ge 4/\pi^2 \approx 0.4053$ (in particular, whenever $4q(1-q)n \ge 1$):
+  $$\mathcal{F}(\xi_n, H_R) \ge c_q\,4q(1-q)\Delta^2\,\frac{n}{\sqrt{\varepsilon}}, \qquad c_q = \frac{0.47(1 - e^{-2/\pi^2})}{\sqrt{2}} = 0.0609611\ldots$$
+
+*(Sharpness of the $4q(1-q)n \ge 4/\pi^2$ restriction.)* Some lower threshold on $4q(1-q)n$ is strictly necessary: at $q = 10^{-12}, n = 1, \varepsilon = 10^{-4}$ (where $4q(1-q)n \approx 4\times 10^{-12} \ll 4/\pi^2$), the time-covariant channel with $K_0 = |0\rangle\langle 0| + |2\rangle\langle 1|$, $K_1 = |1\rangle\langle 2|$ satisfies $\|\Phi_{2,q} - \Phi_{2,0}\|_\diamond \le 2\|V_q - V_0\|_{\mathrm{op}} = 2\sqrt{2(1 - \sqrt{1-q})} \approx 2.00\times 10^{-6} < \varepsilon$ and requires $\mathcal{F} = 0$ (and symmetrically near $q = 1$ with $K_0 = |0\rangle\langle 0| + |1\rangle\langle 1|, K_1 = -|2\rangle\langle 2|$). We thank the reviewer for catching the omission of this hypothesis in the initial version.
 
 *Proof.* By the Fujiwara–Imai purification characterization of SLD QFI (verified for full-rank and rank-deficient states in `scripts/prove_theorem_3.py`), purify $\xi_n = \sum_{i: p_i > 0} p_i |i\rangle\langle i|$ to $|\Omega\rangle = \sum_{i: p_i > 0} \sqrt{p_i} |i\rangle_R |i\rangle_{R_p}$ and set $H_{R_p}$ on $R_p$ by $(H_{R_p})_{ji} = \frac{2\sqrt{p_i p_j}}{p_i + p_j}(H_R)_{ij}$ on $\operatorname{supp}(\xi_n)$, achieving $4\operatorname{Var}_{|\Omega\rangle}(H_R \otimes I_{R_p} - I_R \otimes H_{R_p}) = \mathcal{F}(\xi_n, H_R)$. Purify $\gamma_L$ to $|\tilde\gamma_L\rangle = Z_L^{-1/2}\sum_b e^{-\beta e_b/2}|b\rangle_L |b\rangle_{L_p}$ with $H_{L_p} = -H_L$, so $(H_L + H_{L_p})|\tilde\gamma_L\rangle = 0$. Setting $|\Gamma\rangle = |\tilde\gamma_L\rangle \otimes |\Omega\rangle$, $H_{\mathrm{in}} = H_L + H_{L_p} + H_R - H_{R_p}$, and $H_{\mathrm{out}} = H_{L'} + H_{R'} + H_{L_p} - H_{R_p}$, we have $V_0 := \operatorname{Var}_{|\Gamma\rangle}(H_{\mathrm{in}}) = \mathcal{F}(\xi_n, H_R)/4$, and $(U \otimes I_{L_p R_p})$ intertwines $H^{(n)} + H_{\mathrm{in}}$ with $H'^{(n)} + H_{\mathrm{out}}$.
 
 Apply the simulator to the entangled input $|\psi\rangle = (|0^{\otimes n}\rangle|0\rangle_T + |1^{\otimes n}\rangle|1\rangle_T)/\sqrt{2}$, whose ideal output $|\Phi_{\mathrm{id}}\rangle = (|0^{\otimes n}\rangle|0\rangle_T + |\psi_q^{\otimes n}\rangle|1\rangle_T)/\sqrt{2}$ is pure on $B^n T$. Let $|\alpha\rangle = (U \otimes I)|0^{\otimes n}, \Gamma\rangle$ and $|\beta\rangle = (U \otimes I)|1^{\otimes n}, \Gamma\rangle$. By Fuchs–van de Graaf and Uhlmann's theorem, there exists a single unit vector $|\alpha_0\rangle$ on $L'R'L_p R_p$ with $\operatorname{Re}\langle \Phi_{\mathrm{id}}, \alpha_0 | \Phi_{\mathrm{out}}\rangle \ge \sqrt{1 - \varepsilon/2} \ge 1 - \varepsilon/2$, hence $\operatorname{Re}\langle 0^{\otimes n}, \alpha_0 | \alpha\rangle \ge 1 - \varepsilon$ and $\operatorname{Re}\langle \psi_q^{\otimes n}, \alpha_0 | \beta\rangle \ge 1 - \varepsilon$. For pure states, $D_{\mathrm{tr}}(|u\rangle, |v\rangle) = \sqrt{1 - |\langle u|v\rangle|^2} \le \sqrt{2\varepsilon}$.
 
-Let $p_{\mathrm{in}}$ be the distribution of $H_{\mathrm{in}} - \mu$ on $|\Gamma\rangle$ ($\mu = \langle\Gamma|H_{\mathrm{in}}|\Gamma\rangle$, variance $V_0$), and let $p_0$ be the distribution of $H_{\mathrm{out}} - \mu - nc$ on $|\alpha_0\rangle$. By exact energy conservation, the distribution of $H'^{(n)} + H_{\mathrm{out}} - \mu - nc$ on $|\alpha\rangle$ is $p_{\mathrm{in}}$ (shifted by $0$), and on $|\beta\rangle$ is $p_{\mathrm{in}}$ shifted by $n(2q-1)\Delta$. On $|0^{\otimes n}, \alpha_0\rangle$ it is $p_0$, and on $|\psi_q^{\otimes n}, \alpha_0\rangle$ it is $p_0 * \mu_q^{*n}$ shifted by $n(2q-1)\Delta$, where $\mu_q$ puts probability $q$ at $+2(1-q)\Delta$ and $1-q$ at $-2q\Delta$ (mean $0$, variance $4q(1-q)\Delta^2$). By data processing of trace distance under energy measurement and the triangle inequality:
+Let $p_{\mathrm{in}}$ be the distribution of $H_{\mathrm{in}} - \mu$ on $|\Gamma\rangle$ ($\mu = \langle\Gamma|H_{\mathrm{in}}|\Gamma\rangle$, variance $V_0$), and let $p_0$ be the distribution of $H_{\mathrm{out}} - \mu + nc$ on $|\alpha_0\rangle$. By exact energy conservation, measuring $H'^{(n)} + H_{\mathrm{out}} - \mu$ gives $p_{\mathrm{in}}$ on $|\alpha\rangle$ and $p_0$ on $|0^{\otimes n}, \alpha_0\rangle$; measuring $H'^{(n)} + H_{\mathrm{out}} - \mu - n(2q-1)\Delta$ gives $p_{\mathrm{in}}$ on $|\beta\rangle$ and $p_0 * \mu_q^{*n}$ on $|\psi_q^{\otimes n}, \alpha_0\rangle$, where $\mu_q$ puts probability $q$ at $+2(1-q)\Delta$ and $1-q$ at $-2q\Delta$ (mean $0$, variance $4q(1-q)\Delta^2$). By data processing of trace distance under energy measurement and the triangle inequality:
 $$
 \mathrm{TV}(p_{\mathrm{in}}, p_0) \le \sqrt{2\varepsilon}, \qquad
 \mathrm{TV}(p_0, p_0 * \mu_q^{*n}) \le 2\sqrt{2\varepsilon}.
@@ -184,12 +186,27 @@ $$
 \le \bigl|\varphi_{p_0}(t) - \varphi_{p_0}(t)\varphi_{\mu_q}(t)^n\bigr|
 \le 2\,\mathrm{TV}(p_0, p_0 * \mu_q^{*n}) \le 4\sqrt{2\varepsilon}.
 $$
-For $q = 1/2$ and $\Delta = 1$ (rescale $t$ by $\Delta$ in general), $|\varphi_{\mu_{1/2}}(t)| = |\cos t|$. Setting $t = 1/\sqrt{V_0}$ (with $\varepsilon \le 10^{-4}$ giving $2\sqrt{2\varepsilon} \le 0.02829$ and $\operatorname{Re}\varphi_{p_0}(t) > 0.47$), the case $V_0 < 1$ is ruled out at $t = 1/2$ since $(0.875 - 2\sqrt{2\varepsilon})(1 - \cos(1/2)) > 0.102 > 4\sqrt{2\varepsilon}$, and $1 \le V_0 < n$ is ruled out since $\cos(t) \le e^{-t^2/2}$ gives $1 - (\cos t)^n \ge 1 - e^{-1/2} > 0.393 > 4\sqrt{2\varepsilon}/0.47 = 0.1204$. Thus $V_0 \ge n$, so by concavity of $1 - e^{-x/2}$ on $[0, 1]$,
+Rescale $\Delta = 1$ (so $V_0 \mapsto V_0/\Delta^2$). For $\varepsilon \le 10^{-4}$, $2\sqrt{2\varepsilon} \le 0.02829$ and $0.5 - 2\sqrt{2\varepsilon} = 0.47172\ldots > 0.47$.
+
+*Case $q = 1/2$ (all $n \ge 1$):* Here $|\varphi_{\mu_{1/2}}(t)| = |\cos t|$. If $V_0 < 1$, choosing $t = 1/2$ gives $\operatorname{Re}\varphi_{p_0}(1/2) \ge 7/8 - 2\sqrt{2\varepsilon}$ and $1 - |\cos(1/2)|^n \ge 1 - \cos(1/2)$, so LHS $> (0.875 - 2\sqrt{2\varepsilon})(1 - \cos(1/2)) > 0.103 > 4\sqrt{2\varepsilon}$, contradiction. If $1 \le V_0 < n$, choose $t = 1/\sqrt{V_0} \in (0, 1]$: then $\operatorname{Re}\varphi_{p_0}(t) > 0.47$ and $\cos t \le e^{-t^2/2}$ gives $1 - (\cos t)^n \ge 1 - e^{-n/(2V_0)} > 1 - e^{-1/2} = 0.3935 > 4\sqrt{2\varepsilon}/0.47 = 0.1204$, contradiction. Thus $V_0 \ge n$, and at $t = 1/\sqrt{V_0} \le 1$ concavity of $1 - e^{-x/2}$ on $[0, 1]$ gives
 $$
 0.47\,(1 - e^{-1/2})\,\frac{n}{V_0} \le 4\sqrt{2\varepsilon}
-\implies \mathcal{F}(\xi_n, H_R) = 4V_0 \ge \frac{0.47(1 - e^{-1/2})}{\sqrt{2}}\,\frac{n}{\sqrt{\varepsilon}}.
+\implies \mathcal{F}(\xi_n, H_R) = 4V_0\Delta^2 \ge \frac{0.47(1 - e^{-1/2})}{\sqrt{2}}\,\Delta^2\,\frac{n}{\sqrt{\varepsilon}}.
 $$
-For general $q \in (0, 1)$, $|\varphi_{\mu_q}(t)|^2 = 1 - 4q(1-q)\sin^2(t\Delta) \le \exp(-4q(1-q)(2t\Delta/\pi)^2)$ for $|t\Delta| \le \pi/2$, yielding the stated $c_q$ bound identically (with $\Delta = 1$ rescaling $V_0 \mapsto V_0/\Delta^2$). $\square$
+
+*Case general $q \in (0, 1)$ ($v_q := 4q(1-q)$, $v_q n \ge 4/\pi^2$):* Without using $|\cos t|$, the exact identity $|\varphi_{\mu_q}(t)|^2 = 1 - v_q\sin^2 t$ and $|\sin t| \ge 2|t|/\pi$ on $|t| \le \pi/2$ imply
+$$
+|\varphi_{\mu_q}(t)|^n \le \left(1 - \frac{4}{\pi^2} v_q t^2\right)^{n/2} \le \exp\!\left(-\frac{2}{\pi^2} v_q n t^2\right) \qquad (|t| \le \pi/2).
+$$
+Set $t = \min(1/\sqrt{V_0},\, \pi/2) \in (0, \pi/2]$. Then $t^2 V_0 \le 1$, so $\operatorname{Re}\varphi_{p_0}(t) > 0.47$ and hence
+$$
+1 - \exp\!\left(-\frac{2}{\pi^2} v_q n t^2\right) \le 1 - |\varphi_{\mu_q}(t)|^n \le \frac{4\sqrt{2\varepsilon}}{0.47} \le 0.1204 < 1 - e^{-2/\pi^2} = 0.1834.
+$$
+If $V_0 < 4/\pi^2$, then $t = \pi/2$ and $\frac{2}{\pi^2} v_q n t^2 = \frac{1}{2} v_q n \ge \frac{2}{\pi^2}$ (since $v_q n \ge 4/\pi^2$), contradicting the inequality above. If $4/\pi^2 \le V_0 < v_q n$, then $t = 1/\sqrt{V_0}$ and $\frac{2}{\pi^2} v_q n t^2 = \frac{2}{\pi^2}\frac{v_q n}{V_0} > \frac{2}{\pi^2}$, again a contradiction. Therefore $V_0 \ge v_q n \ge 4/\pi^2$, so $t = 1/\sqrt{V_0} \le \pi/2$, $x := v_q n / V_0 \in (0, 1]$, and concavity of $1 - e^{-(2/\pi^2)x}$ on $[0, 1]$ gives
+$$
+0.47\,\bigl(1 - e^{-2/\pi^2}\bigr)\,\frac{v_q n}{V_0} \le 4\sqrt{2\varepsilon}
+\implies \mathcal{F}(\xi_n, H_R) = 4V_0\Delta^2 \ge \frac{0.47(1 - e^{-2/\pi^2})}{\sqrt{2}}\,4q(1-q)\Delta^2\,\frac{n}{\sqrt{\varepsilon}}. \quad \square
+$$
 
 **(b) Exact matching upper bound for $q = 1/2$ (simultaneous with $w_n \to R_* = C = c$).** Consider $\Phi_{2,1/2,\Delta,c}$ (take $\Delta = 1$ without loss of generality by scaling all energies by $\Delta$, and supply the constant shift $nc$ by a deterministic zero-QFI battery $R_1$ dropping from energy $nc$ to $0$). Let $B_k$ be the distribution of $\sum_{j=1}^k R_j$ ($R_j \in \{-1, +1\}$ i.i.d. uniform), and let $p_V(h) = Z_V^{-1} e^{-h^2/(2V)}$ on $[-M_0, M_0] \cap \mathbb{Z}$ with $M_0 = \lceil\sqrt{2V\log(100n/\varepsilon)}\rceil + n$. Initialize $R_2$ (carrier $[-M_0 - n, M_0 + n]$, Hamiltonian $H_{R_2} = \operatorname{diag}(-M_0-n, \ldots, M_0+n)$) in the pure discrete-Gaussian ladder state
 $$
@@ -279,7 +296,7 @@ For **$X$-amplitude damping** ($K_0 = |+\rangle\langle+| + \sqrt{1-\gamma}|-\ran
 ## 6. Honest Scope and Open Questions
 
 This submission is strictly a **partial result** on PC-1727:
-1. It completely characterizes when $R_* = C$ (Theorem 1) and gives the exact free-energy/asymmetry decomposition and second-law accounting (Theorem 2).
+1. Building on PCR-343's primal attainability equivalence (Sec. 1) and $a_* = 0 \implies R_* = C$ result (Sec. 6), it completes the characterization of when $R_* = C$ via dual KKT/superdifferential conditions and the full-rank converse (Theorem 1), and gives the exact free-energy/asymmetry decomposition and second-law accounting (Theorem 2).
 2. It breaks open the $\Omega(n)$-to-$O(n/\varepsilon)$ gap left by PCR-343 by proving exact $\Theta(\Delta^2 n / \sqrt{\varepsilon})$ scaling for $\Phi_{2,1/2,\Delta,c}$ (Theorem 3, saving $1/\sqrt{\varepsilon}$ over PCR-343's $O(n/\varepsilon)$ bound) and exact $\Theta(n)$ scaling for $\Phi_p$ and Test C (Theorem 4).
 3. It remains **open** to determine the exact sharp $(n, \varepsilon)$ QFI scaling for *every* arbitrary finite-dimensional $a_* = 0$ non-covariant channel (specifically: proving the general $b_* > 0$ upper bound, checking $k \ge 3$ sub-regimes when $b_* = 0$ and $M_3$ fails, and handling general all-order consistent channels with injective $\Psi$ like $X$-amplitude damping simultaneously with $w_n \to C$).
 4. In our primary-source audit (`scripts/audit_literature.py`), `AUD-10` flags a bibliographic volume typo on the PC-1727 listing page: Faist, Berta & Brandão (2021), *Commun. Math. Phys.*, pp. 1709–1750 is listed as volume **386**, whereas Crossref DOI `10.1007/s00220-021-04107-w` and Zhang (2026) ref. [4] report volume **384**.

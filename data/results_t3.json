@@ -215,11 +215,16 @@
     ]
   },
   "lower_bound_constants_80dps": {
-    "c1_general_q_note": "For any q in (0,1), |phi_mu(t)|^2 = 1 - 4q(1-q)sin^2(t*Delta) yields F >= c_q * 4q(1-q)Delta^2 * n / sqrt(eps) with c_q = re_floor * (1 - exp(-2/pi^2)) / sqrt(2) (verified below).",
+    "c1_general_q_note": "For q in (0,1), n >= 1, eps <= 1e-4, and 4q(1-q)n >= 4/pi^2 (e.g. >= 1), t = min(1/sqrt(V_0), pi/2) gives F >= c_q * 4q(1-q)Delta^2 * n / sqrt(eps) without using |cos t|.",
     "c1_qhalf_conservative": "0.1307656741919112393",
     "c1_qhalf_exact": "0.13124303254734973155",
     "c_general_q_factor": "0.060961086937838506726",
     "eps_max": "1e-4",
+    "general_q_condition": "q in (0,1), n >= 1, eps in (0, 1e-4], and 4*q*(1-q)*n >= 4/pi^2 (e.g., 4*q*(1-q)*n >= 1)",
+    "general_q_vqn_threshold": "0.405284734569351086",
+    "q_tiny_4q1mq_n1": "4.0e-12",
+    "q_tiny_counterexample_q": "1e-12",
+    "q_tiny_covariant_diamond_ub": "2.0e-6",
     "re_phi_floor_at_t_inv_sqrtV": "0.471715728752538099",
     "small_V_contradiction_margin": "0.0470842278260879937"
   },
