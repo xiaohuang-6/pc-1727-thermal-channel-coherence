@@ -228,75 +228,63 @@
     }
   ],
   "manual_reading_only_count": 13,
-  "pdf_cache_present": true,
-  "pdf_count_cached": 11,
-  "pdf_inventory": [
+  "primary_pdf_catalog": [
     {
-      "cached_locally": true,
       "description": "Faist, Berta & Brandao (2019), PRL 122, 200601 [card source 1]",
       "filename": "1807.05610.pdf",
-      "size_bytes": 976200
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Tajima & Takagi (2025), PRL 134, 170201 [card source 2]",
       "filename": "2404.03479.pdf",
-      "size_bytes": 708461
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Faist, Berta & Brandao (2021), CMP 384, 1709-1750 [card source 3]",
       "filename": "1911.05563.pdf",
-      "size_bytes": 1620386
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Tajima, Yamaguchi, Takagi & Kuramochi (2025), universal tradeoffs",
       "filename": "2507.23760.pdf",
-      "size_bytes": 745516
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Faist (2026), variable work cost for time-covariant processes",
       "filename": "2601.20155.pdf",
-      "size_bytes": 1420042
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Alexander (2026), Gibbs-preserving covariant maps free energy",
       "filename": "2612.02405.pdf",
-      "size_bytes": 557649
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Zhou & Jiang (2021), PRX Quantum 2, 010343 (HNKS criterion)",
       "filename": "2003.10559.pdf",
-      "size_bytes": 2800200
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Tajima, Shiraishi & Saito (2020), PRR 2, 043374",
       "filename": "1906.04076.pdf",
-      "size_bytes": 1023677
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Aberg (2014), PRL 113, 150402 (Catalytic Coherence)",
       "filename": "1304.1060.pdf",
-      "size_bytes": 3131340
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Tajima, Takagi & Kuramochi (2022/2025), symmetry-irreversibility-coherence",
       "filename": "2206.11086.pdf",
-      "size_bytes": 1435752
+      "redistributed_in_repo": false
     },
     {
-      "cached_locally": true,
       "description": "Zhang (Nov 2026), one-shot coherence & deterministic work costs",
       "filename": "zhang_2026.pdf",
-      "size_bytes": 317537
+      "redistributed_in_repo": false
     }
   ],
+  "primary_pdf_count": 11,
   "problem": "PC-1727"
 }

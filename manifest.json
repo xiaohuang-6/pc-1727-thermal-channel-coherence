@@ -23,8 +23,8 @@
     },
     {
       "path": "data/audit_report.json",
-      "sha256": "82737cf8d4e29dd8a391bd1d3db5549507cf1e7041766f70ae8c5b66842371cf",
-      "size_bytes": 11281
+      "sha256": "451c7bdcef58ae620405e1072b16a2aa1e48b93f4ae1f27ed7e4c277adb6b806",
+      "size_bytes": 11033
     },
     {
       "path": "data/results_t1.json",
@@ -63,8 +63,8 @@
     },
     {
       "path": "log.md",
-      "sha256": "9f0114eadc93e1064d2780dcd2322510e7b28646f2a25f2232c036166f123f2f",
-      "size_bytes": 8406
+      "sha256": "1ca1a739d825e9cd99070580028a3826478484252a929a8b602ae2f9719b307d",
+      "size_bytes": 8979
     },
     {
       "path": "proof.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "scripts/audit_literature.py",
-      "sha256": "8d51b07fa14470c36d417f66b919a2c666e8f33001415708a8acb1470edfc9ef",
-      "size_bytes": 14047
+      "sha256": "69b5c25473258df5f3775237b278d032d727e7d9440ea46ec4803057b797d6c0",
+      "size_bytes": 14659
     },
     {
       "path": "scripts/build_manifest.py",
@@ -128,8 +128,8 @@
     },
     {
       "path": "trace/events.jsonl",
-      "sha256": "549ab923f2679f1c0663569bc973380cf048269afeb307f470e789f0a3c38a25",
-      "size_bytes": 3927
+      "sha256": "c207d1c26c51721a2208081a93f74b766e897ed52735e19a79160d4d3db1aac1",
+      "size_bytes": 4342
     },
     {
       "path": "verify.sh",

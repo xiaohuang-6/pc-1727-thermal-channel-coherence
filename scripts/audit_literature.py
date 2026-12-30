@@ -184,18 +184,32 @@ def main() -> None:
         imp, mp.mpf(100), 1e-12, "Pure discrete-Gaussian clock |gamma_V> saves 1/sqrt(eps) = 100x at eps=1e-4."
     ))
 
-    # 2. Manual reading entries (no numeric formula claimed verified)
+    # 2. Manual reading entries & environment-independent PDF list (stdout checks ../cache/pdfs/ if present)
     pdf_cache_present = PDF_DIR.is_dir()
-    pdf_inventory = []
+    pdf_inventory_local = []
+    expected_pdf_catalog = []
     for fname, desc in EXPECTED_PDFS:
         p = PDF_DIR / fname
         exists = p.is_file()
-        pdf_inventory.append({
+        pdf_inventory_local.append({
             "filename": fname,
             "description": desc,
             "cached_locally": exists,
             "size_bytes": p.stat().st_size if exists else None,
         })
+        expected_pdf_catalog.append({
+            "filename": fname,
+            "description": desc,
+            "redistributed_in_repo": False,
+        })
+    if CACHE_DIR.is_dir():
+        (CACHE_DIR / "local_pdf_audit.json").write_text(
+            json.dumps({
+                "pdf_cache_present": pdf_cache_present,
+                "pdf_count_cached": sum(1 for x in pdf_inventory_local if x["cached_locally"]),
+                "pdf_inventory": pdf_inventory_local,
+            }, indent=2, sort_keys=True) + "\n"
+        )
 
     manual_entries = [
         {"id": "MAN-01", "source": "arXiv:1807.05610v2 (PRL 122, 200601, 2019)", "kind": "manual_reading_only",
@@ -231,11 +245,11 @@ def main() -> None:
     assert any(e["id"] == "AUD-10" and e["flagged"] for e in calc_checks)
     assert all((not e["flagged"]) for e in calc_checks if e["id"] != "AUD-10")
 
+    n_cached = sum(1 for x in pdf_inventory_local if x["cached_locally"])
     report = {
         "problem": "PC-1727",
-        "pdf_cache_present": pdf_cache_present,
-        "pdf_count_cached": sum(1 for x in pdf_inventory if x["cached_locally"]),
-        "pdf_inventory": pdf_inventory,
+        "primary_pdf_catalog": expected_pdf_catalog,
+        "primary_pdf_count": len(expected_pdf_catalog),
         "checked_by_calculation_count": len(calc_checks),
         "flagged_count": n_flagged,
         "checked_by_calculation": calc_checks,
@@ -243,7 +257,7 @@ def main() -> None:
         "manual_reading_only": manual_entries,
     }
     OUT_PATH.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(f"AUDIT OK -> {OUT_PATH}: {len(calc_checks)} calc checks ({n_flagged} flagged: {[e['id'] for e in calc_checks if e['flagged']]}), {len(manual_entries)} manual, cached_pdfs={report['pdf_count_cached']}/{len(EXPECTED_PDFS)}")
+    print(f"AUDIT OK -> {OUT_PATH}: {len(calc_checks)} calc checks ({n_flagged} flagged: {[e['id'] for e in calc_checks if e['flagged']]}), {len(manual_entries)} manual, local_cached_pdfs={n_cached}/{len(EXPECTED_PDFS)}")
 
 
 if __name__ == "__main__":
