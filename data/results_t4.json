@@ -1,0 +1,158 @@
+{
+  "C_and_h_grid_80dps": [
+    {
+      "C_exact_80dps": "0.07551124063395575186871",
+      "Delta": 1.0,
+      "beta": 1.0,
+      "h_exact_80dps": "1.430897627444212391598",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.506408868078168143466",
+      "p": 0.2,
+      "rho_star_xz": "(0.50135298490434, -0.26497187714427)"
+    },
+    {
+      "C_exact_80dps": "0.113069917304068357114",
+      "Delta": 2.0,
+      "beta": 1.0,
+      "h_exact_80dps": "1.707005274298849448747",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.820075191602917805861",
+      "p": 0.2,
+      "rho_star_xz": "(0.4659723002726, -0.47496671029369)"
+    },
+    {
+      "C_exact_80dps": "0.1308280792726616857176",
+      "Delta": 1.0,
+      "beta": 0.5,
+      "h_exact_80dps": "1.351810125103721147431",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.41722416474005199029",
+      "p": 0.2,
+      "rho_star_xz": "(0.51184892877545, -0.13685193253252)"
+    },
+    {
+      "C_exact_80dps": "0.2287839433465875046032",
+      "Delta": 1.0,
+      "beta": 1.0,
+      "h_exact_80dps": "1.277624924731580638863",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.506408868078168143466",
+      "p": 0.5,
+      "rho_star_xz": "(0.39851733687493, -0.31697855431203)"
+    },
+    {
+      "C_exact_80dps": "0.3405728365359955688053",
+      "Delta": 2.0,
+      "beta": 1.0,
+      "h_exact_80dps": "1.479502355066922237056",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.820075191602917805861",
+      "p": 0.5,
+      "rho_star_xz": "(0.3599916548644, -0.5627631747435)"
+    },
+    {
+      "C_exact_80dps": "0.3970951737215094043242",
+      "Delta": 1.0,
+      "beta": 0.5,
+      "h_exact_80dps": "1.218676577879297288128",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.41722416474005199029",
+      "p": 0.5,
+      "rho_star_xz": "(0.41012403566949, -0.16413330674918)"
+    },
+    {
+      "C_exact_80dps": "0.4759245072536945440757",
+      "Delta": 1.0,
+      "beta": 1.0,
+      "h_exact_80dps": "1.030484360824473599391",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.506408868078168143466",
+      "p": 0.8,
+      "rho_star_xz": "(0.2317689013598, -0.3920912249626)"
+    },
+    {
+      "C_exact_80dps": "0.6938139747730674032919",
+      "Delta": 2.0,
+      "beta": 1.0,
+      "h_exact_80dps": "1.126261216829850402569",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.820075191602917805861",
+      "p": 0.8,
+      "rho_star_xz": "(0.1999009736697, -0.67544709320862)"
+    },
+    {
+      "C_exact_80dps": "0.8316474987449541818588",
+      "Delta": 1.0,
+      "beta": 0.5,
+      "h_exact_80dps": "1.001400415367574899361",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.41722416474005199029",
+      "p": 0.8,
+      "rho_star_xz": "(0.24185518363086, -0.20479148258823)"
+    },
+    {
+      "C_exact_80dps": "0.813261687518222834049",
+      "Delta": 1.0,
+      "beta": 1.0,
+      "h_exact_80dps": "0.6931471805599453094172",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.506408868078168143466",
+      "p": 1.0,
+      "rho_star_xz": "(0.0, -0.46211715726001)"
+    },
+    {
+      "C_exact_80dps": "1.126928011042972496444",
+      "Delta": 2.0,
+      "beta": 1.0,
+      "h_exact_80dps": "0.6931471805599453094172",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.820075191602917805861",
+      "p": 1.0,
+      "rho_star_xz": "(0.0, -0.76159415595576)"
+    },
+    {
+      "C_exact_80dps": "1.448153968360213361746",
+      "Delta": 1.0,
+      "beta": 0.5,
+      "h_exact_80dps": "0.6931471805599453094172",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.41722416474005199029",
+      "p": 1.0,
+      "rho_star_xz": "(0.0, -0.24491866240371)"
+    },
+    {
+      "C_exact_80dps": "0.836988216785835800288",
+      "Delta": 1.0986122886681098,
+      "beta": 1.0,
+      "h_exact_80dps": "0.6931471805599453094172",
+      "h_ge_log2": true,
+      "logZG_80dps": "1.530135397345781109705",
+      "p": 1.0,
+      "rho_star_xz": "(0.0, -0.5)"
+    }
+  ],
+  "protocol_and_lower_bound": {
+    "chebyshev_lower_bound_coeff_pi2_over_144": "0.068538919452009434853",
+    "controlled_swap_exact_energy_conserving": true,
+    "diamond_channel_error_50_entangled_tests": 1.9762120793690368e-16,
+    "resource_QFI_per_copy_Delta1": 0.9999999999999999,
+    "test_n200_p05_sin_ratio": 0.947514
+  },
+  "sympy_checks": {
+    "C_u_formula": "|0><0|_F otimes I_S + |1><1|_F otimes e^{u H_S}/cosh(u*Delta/2)",
+    "M1_D_plus_PsiStar_G": "0",
+    "M2_Vdag_HBE2_V_minus_HA2": "(Delta^2/4)*I_2",
+    "all_orders_mgf_identity": "V^dag (e^{u H_B} otimes C(u)) V = e^{u H_A}",
+    "isometry_exact": "V^dag V = I_2",
+    "sigma_y_mean_orbit": "p*sin(Delta*t)"
+  },
+  "test_c_unequal_variance": {
+    "C_equals_Rstar": 0.5,
+    "M1_equals_minus_half_I": true,
+    "qfi_per_copy": 7.0,
+    "unequal_output_energy_variances": true,
+    "var_psi0": 1.0,
+    "var_psi1": 0.75
+  },
+  "theorem": "Theorem 4: Sharp Theta(n) coherence scaling for non-covariant a_*=0 family Phi_p"
+}

@@ -1,0 +1,128 @@
+{
+  "arb_80dps_qubit_benchmarks": {
+    "qubit1_C_exact": "0",
+    "qubit1_Rstar_exact": "0.4054651081081643819780131",
+    "qubit2_C_exact_80dps": "0.5952250020911553868079384",
+    "qubit2_C_upper_pcr343": "0.6466843291771939514045338",
+    "qubit2_Rstar_exact": "0.7768361992120932239647769",
+    "qubit2_gap_exact_80dps": "0.1816111971209378371568385",
+    "qubit2_rho_star_bloch": "(-0.970486690209123403, 0, 0.201174994889015046)",
+    "qubit2_rho_star_min_eig": "0.00444077184415829701"
+  },
+  "benchmarks": [
+    {
+      "C": -0.0,
+      "R_star": 0.405465108108,
+      "a_star_proj_dist": 0.77683619921209,
+      "cell": "(a_*>0, R_*>C)",
+      "gap_R_minus_C": 0.405465108108,
+      "ker_Psi_dim": 2,
+      "name": "PCR-343 Qubit 1 (X-meas Z-rec, H=log(3)|1><1|, H'=log(3/2)I)",
+      "rho_star_full_rank": true
+    },
+    {
+      "C": 0.595225002091,
+      "R_star": 0.776836199212,
+      "a_star_proj_dist": 0.77683619921209,
+      "cell": "(a_*>0, R_*>C)",
+      "gap_R_minus_C": 0.181611197121,
+      "ker_Psi_dim": 2,
+      "name": "PCR-343 Qubit 2 (X-meas Z-rec, H=H'=log(3)|1><1|)",
+      "rho_star_full_rank": true
+    },
+    {
+      "C": 0.455236790512,
+      "R_star": 0.724348669761,
+      "a_star_proj_dist": 1.4142135623731,
+      "cell": "(a_*>0, R_*>C)",
+      "gap_R_minus_C": 0.269111879249,
+      "ker_Psi_dim": 1,
+      "name": "Qubit-to-qutrit V_k1 (dim ker Psi = 1, H=Z, H'=0)",
+      "rho_star_full_rank": true
+    },
+    {
+      "C": 2.0,
+      "R_star": 2.0,
+      "a_star_proj_dist": 2.82842712474619,
+      "cell": "(a_*>0, R_*=C)",
+      "gap_R_minus_C": 0.0,
+      "ker_Psi_dim": 3,
+      "name": "Unitary bit-flip U=X (H=H'=Z)",
+      "rho_star_full_rank": false
+    },
+    {
+      "C": 1.499597576462,
+      "R_star": 1.499597576462,
+      "a_star_proj_dist": 2.82842712474619,
+      "cell": "(a_*>0, R_*=C)",
+      "gap_R_minus_C": 0.0,
+      "ker_Psi_dim": 3,
+      "name": "Noisy isometry Phi(rho)=rho otimes diag(0.8,0.2) (H=Z, H'=-Z otimes I_2)",
+      "rho_star_full_rank": false
+    },
+    {
+      "C": 1.0,
+      "R_star": 1.0,
+      "a_star_proj_dist": 1.4142135623731,
+      "cell": "(a_*>0, R_*=C)",
+      "gap_R_minus_C": 0.0,
+      "ker_Psi_dim": 7,
+      "name": "Non-unitary qutrit block-swap + |2>->I_{23}/2 (H=diag(0,1,10), H'=diag(0,1,10,10))",
+      "rho_star_full_rank": false
+    },
+    {
+      "C": 0.276503111016,
+      "R_star": 0.276503111016,
+      "a_star_proj_dist": 0.0,
+      "cell": "(a_*=0, R_*=C)",
+      "gap_R_minus_C": 0.0,
+      "ker_Psi_dim": 0,
+      "name": "X-amplitude-damping (gamma=0.5, H=H'=Z, injective Psi)",
+      "rho_star_full_rank": true
+    },
+    {
+      "C": 0.0,
+      "R_star": 0.0,
+      "a_star_proj_dist": 0.0,
+      "cell": "(a_*=0, R_*=C)",
+      "gap_R_minus_C": 0.0,
+      "ker_Psi_dim": 7,
+      "name": "Qutrit Phi_2 (H=0, H'=diag(0,1,-1))",
+      "rho_star_full_rank": true
+    }
+  ],
+  "negative_controls": {
+    "max_random_d_plus_g_minus_Rstar": 0.0,
+    "perturbed_G_qubit2_A_plus_B": 1.051514583735,
+    "perturbed_G_qubit2_excess_over_Rstar": 0.274678384523,
+    "perturbed_G_xamp_A_plus_B": 0.517945885927,
+    "perturbed_G_xamp_excess_over_Rstar": 0.241442774911
+  },
+  "nonunitary_qutrit_a_gt0_R_eq_C": {
+    "C_exact": 1.0,
+    "G_dual_witness": "0",
+    "R_star_exact": 1.0,
+    "a_star_lower_bound": 2.0,
+    "dA": 3,
+    "dB": 4,
+    "dist_D_to_imPsiStar_plus_RI": 1.4142135623730951,
+    "ker_Psi_dim": 7,
+    "max_g_formula_err": 5.48172618408671e-16,
+    "max_random_d_plus_g": 0.7556135685948524,
+    "minimal_kraus_rank": 3,
+    "note": "Non-unitary qutrit channel (swap on {0,1} + rank-2 splitting on |2>->|2>,|3>) in cell (a_*>0, R_*=C)",
+    "rho_star": "|0><0| (rank 1)"
+  },
+  "summary_flags": {
+    "all_3_realizable_cells_witnessed": true,
+    "cell_a0_RgtC_impossible": true
+  },
+  "sympy_checks": {
+    "boundary_slope_limit": "(p - q)/beta",
+    "qubit1_c_at_log3": "log(3/2)",
+    "qubit1_diag_diff": "Delta",
+    "qubit2_Tr_D2_Z": "Delta",
+    "qubit2_top_eig_D": "sqrt(2)*Delta/2"
+  },
+  "theorem": "Theorem 1: Complete characterization of one-input rate attainability (R_* = C)"
+}

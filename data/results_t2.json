@@ -1,0 +1,179 @@
+{
+  "binomial_asymmetry_table": [
+    {
+      "A_asymp_nats": "0.725791352644727432",
+      "A_global_nats": "0.693147180559945309",
+      "A_local_n_log2_nats": "0.693147180559945309",
+      "diff_global_minus_asymp": "-0.03264417208",
+      "n": 1,
+      "ratio_global_over_local": "1.0"
+    },
+    {
+      "A_asymp_nats": "1.07236494292470009",
+      "A_global_nats": "1.03972077083991796",
+      "A_local_n_log2_nats": "1.38629436111989062",
+      "diff_global_minus_asymp": "-0.03264417208",
+      "n": 2,
+      "ratio_global_over_local": "0.75"
+    },
+    {
+      "A_asymp_nats": "1.41893853320467274",
+      "A_global_nats": "1.4075317407193153",
+      "A_local_n_log2_nats": "2.77258872223978124",
+      "diff_global_minus_asymp": "-0.01140679249",
+      "n": 4,
+      "ratio_global_over_local": "0.507659765557"
+    },
+    {
+      "A_asymp_nats": "1.87708389914175027",
+      "A_global_nats": "1.87595360524680051",
+      "A_local_n_log2_nats": "6.93147180559945309",
+      "diff_global_minus_asymp": "-0.001130293895",
+      "n": 10,
+      "ratio_global_over_local": "0.270642896323"
+    },
+    {
+      "A_asymp_nats": "2.22365748942172293",
+      "A_global_nats": "2.22342391581026257",
+      "A_local_n_log2_nats": "13.8629436111989062",
+      "diff_global_minus_asymp": "-0.0002335736115",
+      "n": 20,
+      "ratio_global_over_local": "0.160386132857"
+    },
+    {
+      "A_asymp_nats": "2.68180285535880046",
+      "A_global_nats": "2.68176809607710758",
+      "A_local_n_log2_nats": "34.6573590279972655",
+      "diff_global_minus_asymp": "-3.475928169e-5",
+      "n": 50,
+      "ratio_global_over_local": "0.0773794706605"
+    },
+    {
+      "A_asymp_nats": "3.02837644563877312",
+      "A_global_nats": "3.02836794013716681",
+      "A_local_n_log2_nats": "69.3147180559945309",
+      "diff_global_minus_asymp": "-8.505501606e-6",
+      "n": 100,
+      "ratio_global_over_local": "0.0436901140922"
+    }
+  ],
+  "discrete_gaussian_clock_table": [
+    {
+      "A_cont_nats": "2.57023107970169558",
+      "A_minus_cont": "-3.460211557e-19",
+      "A_nats": "2.57023107970169558",
+      "M0": 29,
+      "V": 10,
+      "entropy_power_bound_nats": "2.57438048110904313",
+      "qfi_4var": "40.0",
+      "upfront_D_nats_beta1": "29.4586751453870819",
+      "upfront_minus_M0": "0.458675145387",
+      "var_minus_V": "-6.7688269e-18"
+    },
+    {
+      "A_cont_nats": "3.26337826026164089",
+      "A_minus_cont": "-5.072385216e-13",
+      "A_nats": "3.26337826026113365",
+      "M0": 48,
+      "V": 40,
+      "entropy_power_bound_nats": "3.26441884336306332",
+      "qfi_4var": "159.999999999842918",
+      "upfront_D_nats_beta1": "48.4586751453870819",
+      "upfront_minus_M0": "0.458675145387",
+      "var_minus_V": "-3.927043724e-11"
+    },
+    {
+      "A_cont_nats": "3.72152362619871843",
+      "A_minus_cont": "-4.620582646e-11",
+      "A_nats": "3.7215236261525126",
+      "M0": 70,
+      "V": 100,
+      "entropy_power_bound_nats": "3.72194011930624746",
+      "qfi_4var": "399.999999964436871",
+      "upfront_D_nats_beta1": "70.4586751453870819",
+      "upfront_minus_M0": "0.458675145387",
+      "var_minus_V": "-8.890782131e-9"
+    },
+    {
+      "A_cont_nats": "4.41467080675866374",
+      "A_minus_cont": "-1.541776087e-9",
+      "A_nats": "4.41467080521688765",
+      "M0": 130,
+      "V": 400,
+      "entropy_power_bound_nats": "4.41477496110236776",
+      "qfi_4var": "1599.99999528293749",
+      "upfront_D_nats_beta1": "130.458675145387082",
+      "upfront_minus_M0": "0.458675145387",
+      "var_minus_V": "-1.179265627e-6"
+    },
+    {
+      "A_cont_nats": "5.10781798731860904",
+      "A_minus_cont": "-7.981211796e-9",
+      "A_nats": "5.10781797933739725",
+      "M0": 250,
+      "V": 1600,
+      "entropy_power_bound_nats": "5.10784402070477275",
+      "qfi_4var": "6399.9999026847487",
+      "upfront_D_nats_beta1": "250.458675145387082",
+      "upfront_minus_M0": "0.458675145387",
+      "var_minus_V": "-2.432881283e-5"
+    }
+  ],
+  "negative_control_sparse_huge_gap_QFI_vs_A": [
+    {
+      "A_nats": "0.00823608445259",
+      "M_for_QFI_1e6": "10000.0",
+      "QFI_fixed": "1000000",
+      "QFI_formula_check_rel_err": 1.4551915228366846e-16,
+      "p": "1e-1",
+      "p_log2_upper_nats": "0.069314718056"
+    },
+    {
+      "A_nats": "0.000133730098143",
+      "M_for_QFI_1e6": "100000.0",
+      "QFI_fixed": "1000000",
+      "QFI_formula_check_rel_err": 1.8189894035458566e-16,
+      "p": "1e-2",
+      "p_log2_upper_nats": "0.0069314718056"
+    },
+    {
+      "A_nats": "2.476113244e-8",
+      "M_for_QFI_1e6": "10000000.0",
+      "QFI_fixed": "1000000",
+      "QFI_formula_check_rel_err": 4.263256414560601e-16,
+      "p": "1e-4",
+      "p_log2_upper_nats": "6.9314718056e-5"
+    },
+    {
+      "A_nats": "3.6271679993e-12",
+      "M_for_QFI_1e6": "1000000000.0",
+      "QFI_fixed": "1000000",
+      "QFI_formula_check_rel_err": 2.220446049250313e-16,
+      "p": "1e-6",
+      "p_log2_upper_nats": "6.9314718056e-7"
+    }
+  ],
+  "second_law_violation_Phi_p1_beta1_Delta_log3": {
+    "C_exact": "0.83698821678583577314",
+    "global_omission_total_n50": "2.68176809607710758",
+    "incoherent_local_debit": "0.14384103622589046372",
+    "local_omission_per_copy": "0.69314718055994530942",
+    "local_omission_total_n50": "34.6573590279972655"
+  },
+  "sympy_checks": {
+    "C_p1_minus_incoherent_credit": "log(2)/beta",
+    "decomposition": "F_H(xi) = F_H(D_H(xi)) + beta^{-1} A(xi)"
+  },
+  "theorem": "Theorem 2: Exact free-energy accounting of the coherence source",
+  "worked_example_n100_eps1e4": {
+    "A_Phi2_output_nats": "3.028367940137167",
+    "A_excess_nats": "3.688887959615543",
+    "A_excess_theory_nats": "3.688879454113936",
+    "A_gamma_V_nats": "6.717255899752709",
+    "M0": 1314,
+    "V": "40000.0",
+    "eps": "1e-4",
+    "n": 100,
+    "no_refund_penalty_per_copy_beta1": "0.0671725589975"
+  }
+}

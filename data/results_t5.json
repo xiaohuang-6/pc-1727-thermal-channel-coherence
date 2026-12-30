@@ -1,0 +1,169 @@
+{
+  "exponent_separation": {
+    "a_gt_0_exponent": 1.0,
+    "distinct_exponents_in_a0_regime": [
+      0.0,
+      0.5
+    ],
+    "no_universal_a0_exponent_proved": true,
+    "separation_table": [
+      {
+        "alpha_0_Phi_p": 100.0,
+        "alpha_0p5_Phi_2": 1000.0,
+        "alpha_1_a_gt_0": 1000000.0,
+        "eps": 0.01,
+        "n": 100,
+        "pcr343_a0_ub_n_over_eps": 10000.0,
+        "ratio_Phi_2_to_Phi_p": 10.0,
+        "ratio_pcr_ub_to_Phi_2": 10.0
+      },
+      {
+        "alpha_0_Phi_p": 100.0,
+        "alpha_0p5_Phi_2": 10000.0,
+        "alpha_1_a_gt_0": 100000000.0,
+        "eps": 0.0001,
+        "n": 100,
+        "pcr343_a0_ub_n_over_eps": 1000000.0,
+        "ratio_Phi_2_to_Phi_p": 100.0,
+        "ratio_pcr_ub_to_Phi_2": 100.0
+      },
+      {
+        "alpha_0_Phi_p": 100.0,
+        "alpha_0p5_Phi_2": 100000.0,
+        "alpha_1_a_gt_0": 10000000000.0,
+        "eps": 1e-06,
+        "n": 100,
+        "pcr343_a0_ub_n_over_eps": 100000000.0,
+        "ratio_Phi_2_to_Phi_p": 1000.0,
+        "ratio_pcr_ub_to_Phi_2": 1000.0
+      },
+      {
+        "alpha_0_Phi_p": 100.0,
+        "alpha_0p5_Phi_2": 1000000.0,
+        "alpha_1_a_gt_0": 1000000000000.0,
+        "eps": 1e-08,
+        "n": 100,
+        "pcr343_a0_ub_n_over_eps": 10000000000.0,
+        "ratio_Phi_2_to_Phi_p": 10000.0,
+        "ratio_pcr_ub_to_Phi_2": 10000.0
+      }
+    ]
+  },
+  "moment_truncation_control": {
+    "Phi_2_first_fail_order": 2,
+    "Phi_2_m1_res": 1.581878703893767e-17,
+    "Phi_2_m2_res": 0.7071067811865475,
+    "Phi_p05_first_fail_order": null,
+    "Phi_p05_max_res_m1_to_6": 1.0914121452080381e-14,
+    "X_amp_damp_first_fail_order": null,
+    "X_amp_damp_max_res_m1_to_6": 3.9144669517644395e-14,
+    "X_meas_Z_rec_first_fail_order": 1,
+    "X_meas_Z_rec_m1_res": 1.414213562373095
+  },
+  "taxonomy": [
+    {
+      "QFI_scaling": "Theta(n^2/eps)",
+      "R_star_vs_C": "R_*>C or R_*=C (Thm 1)",
+      "regime": "I (a_*>0)",
+      "status": "PCR-343 (prior) + Thm 1 split"
+    },
+    {
+      "QFI_scaling": "Theta(Delta^2 n/sqrt(eps))",
+      "R_star_vs_C": "R_*=C=c",
+      "regime": "IIa (a_*=0, b_*>0, Phi_{2,1/2,Delta,c})",
+      "status": "PROVED (Theorem 3)"
+    },
+    {
+      "QFI_scaling": "Theta(n) (even eps=0 at p=1)",
+      "R_star_vs_C": "R_*=C",
+      "regime": "IIb (a_*=0, b_*=0, Phi_p & Test C)",
+      "status": "PROVED (Theorem 4)"
+    },
+    {
+      "QFI_scaling": "Omega(n) to O(n/eps)",
+      "R_star_vs_C": "R_*=C",
+      "regime": "IIc (a_*=0, general remaining, e.g. X-amp-damp w/ work)",
+      "status": "OPEN (partial progress)"
+    },
+    {
+      "QFI_scaling": "0",
+      "R_star_vs_C": "R_*=C",
+      "regime": "III (time-covariant)",
+      "status": "PCR-343 / Faist-Berta-Brandao"
+    }
+  ],
+  "theorem": "Theorem 5: Taxonomy, no-universal-exponent corollary, and X-amp-damping analysis",
+  "x_amplitude_damping_analysis": {
+    "G_exact_dC0": "(1 - sqrt(1 - g))/sqrt(g)",
+    "c00": "1",
+    "c01": "-(sqrt(1 - g) - 1)*tanh(u)/sqrt(g)",
+    "c11": "-(2*g*tanh(u)**2 - g + 2*sqrt(1 - g)*tanh(u)**2 - 2*tanh(u)**2)/g",
+    "det_limit_g05_u_inf": "0",
+    "positivity_grid_80dps": [
+      {
+        "gamma": 0.2,
+        "min_det_sampled": "4.501405976e-7",
+        "samples": [
+          {
+            "eig_max": "1.047722883",
+            "eig_min": "0.7506257103",
+            "u": 0.5
+          },
+          {
+            "eig_max": "1.055506188",
+            "eig_min": "0.06693549088",
+            "u": 2.0
+          },
+          {
+            "eig_max": "1.055724141",
+            "eig_min": "0.001270171469",
+            "u": 4.0
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "min_det_sampled": "4.501405976e-7",
+        "samples": [
+          {
+            "eig_max": "1.122409313",
+            "eig_min": "0.7006781961",
+            "u": 0.5
+          },
+          {
+            "eig_max": "1.169701189",
+            "eig_min": "0.0604007464",
+            "u": 2.0
+          },
+          {
+            "eig_max": "1.171539149",
+            "eig_min": "0.001144605952",
+            "u": 4.0
+          }
+        ]
+      },
+      {
+        "gamma": 0.8,
+        "min_det_sampled": "4.501405976e-7",
+        "samples": [
+          {
+            "eig_max": "1.227137628",
+            "eig_min": "0.6408798124",
+            "u": 0.5
+          },
+          {
+            "eig_max": "1.374219003",
+            "eig_min": "0.05141161978",
+            "u": 2.0
+          },
+          {
+            "eig_max": "1.381824344",
+            "eig_min": "0.0009704205089",
+            "u": 4.0
+          }
+        ]
+      }
+    ],
+    "tr_limit_g05_u_inf": "4 - 2*sqrt(2)"
+  }
+}
